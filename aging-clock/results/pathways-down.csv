@@ -1,0 +1,76 @@
+direction,source,term,name,p,genes_in_term,overlap
+down,GO:BP,GO:0007005,mitochondrion organization,3.9672852226297346e-23,401,47
+down,REAC,REAC:R-HSA-1428517,Aerobic respiration and respiratory electron transport,1.244109112929611e-21,253,41
+down,REAC,REAC:R-HSA-611105,Respiratory electron transport,1.9383429721787046e-15,155,28
+down,GO:BP,GO:0033108,mitochondrial respiratory chain complex assembly,2.8317792919651537e-15,103,22
+down,GO:BP,GO:0006119,oxidative phosphorylation,3.4882731832586976e-15,146,25
+down,GO:BP,GO:0045333,cellular respiration,3.5262510481654597e-14,332,34
+down,KEGG,KEGG:00190,Oxidative phosphorylation,2.43235895433509e-13,136,23
+down,GO:BP,GO:0009060,aerobic respiration,3.616744405915278e-13,292,31
+down,GO:BP,GO:0006091,generation of precursor metabolites and energy,2.7794579393042045e-12,483,38
+down,GO:BP,GO:0015980,energy derivation by oxidation of organic compounds,1.0077650480935013e-11,425,35
+down,REAC,REAC:R-HSA-1430728,Metabolism,4.101545714482911e-11,2143,97
+down,KEGG,KEGG:03010,Ribosome,4.760892784663903e-11,190,24
+down,KEGG,KEGG:05012,Parkinson disease,5.043079065578249e-11,267,28
+down,GO:BP,GO:0022904,respiratory electron transport chain,8.265598598540623e-11,114,19
+down,GO:BP,GO:0019646,aerobic electron transport chain,3.191469390992663e-10,92,17
+down,GO:BP,GO:0140053,mitochondrial gene expression,3.192256728023062e-10,175,22
+down,GO:BP,GO:0022900,electron transport chain,4.68233327656312e-10,125,19
+down,GO:BP,GO:0042773,ATP synthesis coupled electron transport,9.469260514806022e-10,98,17
+down,GO:BP,GO:0042775,mitochondrial ATP synthesis coupled electron transport,9.469260514806022e-10,98,17
+down,GO:BP,GO:0032543,mitochondrial translation,1.1188715426052607e-09,131,19
+down,KEGG,KEGG:05208,Chemical carcinogenesis - reactive oxygen species,1.9281031890254554e-09,225,24
+down,KEGG,KEGG:04714,Thermogenesis,4.45318772633508e-09,234,24
+down,REAC,REAC:R-HSA-5368286,Mitochondrial translation initiation,2.7622946710574078e-08,87,16
+down,REAC,REAC:R-HSA-5389840,Mitochondrial translation elongation,2.7622946710574078e-08,87,16
+down,REAC,REAC:R-HSA-5419276,Mitochondrial translation termination,2.7622946710574078e-08,87,16
+down,KEGG,KEGG:05415,Diabetic cardiomyopathy,7.604393408895627e-08,204,21
+down,REAC,REAC:R-HSA-5368287,Mitochondrial translation,7.893262873873196e-08,93,16
+down,KEGG,KEGG:05020,Prion disease,1.1851600606149701e-07,274,24
+down,REAC,REAC:R-HSA-72766,Translation,1.26276468564211e-07,292,27
+down,REAC,REAC:R-HSA-9864848,Complex IV assembly,1.3046976294223346e-07,47,12
+down,KEGG,KEGG:05014,Amyotrophic lateral sclerosis,4.427100528321932e-07,366,27
+down,KEGG,KEGG:05022,Pathways of neurodegeneration - multiple diseases,5.8599954488112e-07,477,31
+down,REAC,REAC:R-HSA-8949613,Cristae formation,6.561913354080069e-07,33,10
+down,GO:BP,GO:1902600,proton transmembrane transport,7.735704051325573e-07,189,19
+down,KEGG,KEGG:05016,Huntington disease,1.1510140515560014e-06,307,24
+down,KEGG,KEGG:05010,Alzheimer disease,1.3913777876735063e-06,386,27
+down,GO:BP,GO:0006412,translation,1.4932911818614626e-06,712,37
+down,GO:BP,GO:0160307,protein biosynthetic process,1.4932911818614626e-06,712,37
+down,GO:BP,GO:0007007,inner mitochondrial membrane organization,5.3909150430700614e-06,45,10
+down,KEGG,KEGG:04932,Non-alcoholic fatty liver disease,9.677173176371608e-06,156,16
+down,GO:BP,GO:0006123,"mitochondrial electron transport, cytochrome c to oxygen",6.51954319157306e-05,21,7
+down,GO:BP,GO:0008535,respiratory chain complex IV assembly,8.19398462733228e-05,32,8
+down,GO:BP,GO:0009206,purine ribonucleoside triphosphate biosynthetic process,8.903627915476867e-05,112,13
+down,GO:BP,GO:0009145,purine nucleoside triphosphate biosynthetic process,9.914135095787223e-05,113,13
+down,KEGG,KEGG:01100,Metabolic pathways,0.00010306611391154515,1564,58
+down,REAC,REAC:R-HSA-9837999,Mitochondrial protein degradation,0.00010572716759688433,98,13
+down,REAC,REAC:R-HSA-6799198,Complex I biogenesis,0.00011849426115790634,68,11
+down,GO:BP,GO:0015986,proton motive force-driven ATP synthesis,0.0001307966639436281,78,11
+down,GO:BP,GO:0007006,mitochondrial membrane organization,0.00016624869431204546,63,10
+down,GO:BP,GO:0009201,ribonucleoside triphosphate biosynthetic process,0.00016689894887620446,118,13
+down,GO:BP,GO:0009142,nucleoside triphosphate biosynthetic process,0.00039975530529629964,127,13
+down,GO:BP,GO:0033617,mitochondrial respiratory chain complex IV assembly,0.0006013891213578253,28,7
+down,GO:BP,GO:0010257,NADH dehydrogenase complex assembly,0.0007970459720244487,42,8
+down,GO:BP,GO:0032981,mitochondrial respiratory chain complex I assembly,0.0007970459720244487,42,8
+down,GO:BP,GO:0017004,cytochrome complex assembly,0.0011631441864453484,44,8
+down,GO:BP,GO:0006996,organelle organization,0.0012166964307547502,3573,95
+down,REAC,REAC:R-HSA-9711123,Cellular response to chemical stress,0.001465938307982203,206,17
+down,REAC,REAC:R-HSA-163210,Formation of ATP by chemiosmotic coupling,0.0015772298261642215,20,6
+down,GO:BP,GO:0044281,small molecule metabolic process,0.0018279532071435848,1694,55
+down,GO:BP,GO:0006754,ATP biosynthetic process,0.0019106403613400786,101,11
+down,GO:BP,GO:0009260,ribonucleotide biosynthetic process,0.0026213745644028154,174,14
+down,GO:BP,GO:0009165,nucleotide biosynthetic process,0.002671270535235567,227,16
+down,REAC,REAC:R-HSA-1592230,Mitochondrial biogenesis,0.002898812239524215,93,11
+down,GO:BP,GO:1901293,nucleoside phosphate biosynthetic process,0.003147896470112073,317,19
+down,GO:BP,GO:0042776,proton motive force-driven mitochondrial ATP synthesis,0.003258334335837081,67,9
+down,GO:BP,GO:0046390,ribose phosphate biosynthetic process,0.003928839649331999,180,14
+down,GO:BP,GO:0009152,purine ribonucleotide biosynthetic process,0.004928785540417901,158,13
+down,REAC,REAC:R-HSA-1268020,Mitochondrial protein import,0.0064327210536415345,66,9
+down,KEGG,KEGG:04260,Cardiac muscle contraction,0.006657827234892918,87,9
+down,GO:BP,GO:0006164,purine nucleotide biosynthetic process,0.00790486015688747,191,14
+down,GO:BP,GO:0072522,purine-containing compound biosynthetic process,0.013998437814728258,258,16
+down,GO:BP,GO:0090407,organophosphate biosynthetic process,0.018337527296188837,603,26
+down,GO:BP,GO:0045039,protein insertion into mitochondrial inner membrane,0.018841858330979504,18,5
+down,REAC,REAC:R-HSA-71403,Citric acid cycle (TCA cycle),0.029528790744854937,32,6
+down,GO:BP,GO:0010821,regulation of mitochondrion organization,0.049241215343666364,116,10

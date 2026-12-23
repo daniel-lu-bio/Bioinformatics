@@ -1,0 +1,81 @@
+{
+  "tissues": {
+    "liver": {
+      "samples": 262,
+      "donors": 262,
+      "genes_tested": 15720,
+      "clock_mae": 7.976338207571662,
+      "baseline_mae": 8.46994535519126,
+      "r": 0.480450837738459,
+      "alpha": 1000.0,
+      "n_train": 183,
+      "n_test": 79,
+      "age_genes_fdr05": 23,
+      "age_genes_fdr05_no_pcs": 23
+    },
+    "artery_tibial": {
+      "samples": 691,
+      "donors": 691,
+      "genes_tested": 15886,
+      "clock_mae": 5.6355153966800975,
+      "baseline_mae": 10.649287306896003,
+      "r": 0.8232163688016293,
+      "alpha": 100.0,
+      "n_train": 483,
+      "n_test": 208,
+      "age_genes_fdr05": 7543,
+      "age_genes_fdr05_no_pcs": 8567
+    },
+    "muscle_skeletal": {
+      "samples": 818,
+      "donors": 818,
+      "genes_tested": 14442,
+      "clock_mae": 6.3403837074528555,
+      "baseline_mae": 10.212775029848203,
+      "r": 0.8091348157644201,
+      "alpha": 100.0,
+      "n_train": 572,
+      "n_test": 246,
+      "age_genes_fdr05": 6128,
+      "age_genes_fdr05_no_pcs": 6950
+    }
+  },
+  "across_tissues": {
+    "liver": {
+      "artery_tibial": {
+        "mae": 17.261463488353346,
+        "r": -0.04302648184258937
+      },
+      "muscle_skeletal": {
+        "mae": 21.71313386728786,
+        "r": 0.16662883487752037
+      }
+    },
+    "artery_tibial": {
+      "liver": {
+        "mae": 44.2436881038436,
+        "r": 0.11130355001018152
+      },
+      "muscle_skeletal": {
+        "mae": 21.654683360422975,
+        "r": 0.3946639298492339
+      }
+    },
+    "muscle_skeletal": {
+      "liver": {
+        "mae": 9.744686693686443,
+        "r": 0.06933001649758368
+      },
+      "artery_tibial": {
+        "mae": 9.709701099236867,
+        "r": 0.4594182442449459
+      }
+    }
+  },
+  "shared_age_genes": 2906,
+  "settings": {
+    "genes": 2000,
+    "seed": 0,
+    "pcs": 5
+  }
+}
