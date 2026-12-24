@@ -1,0 +1,45 @@
+name: Daily check
+
+on:
+  schedule:
+    - cron: "41 16 * * *"   # every day, 08:41 Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy scikit-learn scipy
+      - id: check
+        run: python scripts/daily-check.py
+        continue-on-error: true
+      - name: Report when something broke
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Daily runs, so keep one rolling issue instead of a new one every morning.
+          gh label create daily-check --color BFD4F2 --description "Automated daily check" 2>/dev/null || true
+          num=$(gh issue list --label daily-check --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file daily-report.md
+          else
+            gh issue create --title "Daily check found something: $(date +%Y-%m-%d)" --body-file daily-report.md --label daily-check
+          fi
+      - name: Close the issue once the check passes again
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --label daily-check --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "The daily check passed on $(date +%Y-%m-%d), so this is fixed."
+          fi

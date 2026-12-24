@@ -5,7 +5,7 @@ Checks the things that rot by themselves:
   - every link in the markdown still resolves
   - the offline test suite passes
 
-Writes a short markdown report to weekly-report.md and exits 1 if anything failed,
+Writes a short markdown report to daily-report.md and exits 1 if anything failed,
 so the workflow can open an issue with the report in it.
 """
 import re
@@ -101,7 +101,7 @@ if test.returncode != 0:
     failed = True
     lines.append("```\n" + test.stderr[-1500:] + "\n```")
 
-report = "# Weekly check\n\n" + "\n".join(lines) + "\n"
-(ROOT / "weekly-report.md").write_text(report)
+report = "# Daily check\n\n" + "\n".join(lines) + "\n"
+(ROOT / "daily-report.md").write_text(report)
 print(report)
 sys.exit(1 if failed else 0)
