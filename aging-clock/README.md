@@ -1,4 +1,6 @@
-# Aging clocks from gene expression
+# What changes as we age
+
+Aging clocks and age-related gene expression.
 
 Bioinformatics and computational biology on public human data. Two questions:
 
@@ -76,3 +78,7 @@ python3 src/databases.py CDKN2A
 Bulk RNA-seq is a mix of cell types, so a change with age can be a change in which cells are present rather than in any one cell. GTEx samples come from deceased donors, and death circumstances are held constant but not removed. Significance is not importance: with 700 samples a 1% change per decade is significant, so the results are ranked by effect size. Nothing here is a biomarker you could use on a person.
 
 Built with help from Claude.
+
+## Where the data comes from
+
+[DATABASES.md](DATABASES.md) maps the public resources for gene, disease, drug and outcome questions, and marks the ones this project already connects to.
