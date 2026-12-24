@@ -1,0 +1,35 @@
+name: Weekly check
+
+on:
+  schedule:
+    - cron: "41 16 * * 1"   # Mondays, 08:41 Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy scikit-learn scipy
+      - id: check
+        run: python scripts/weekly-check.py
+        continue-on-error: true
+      - name: Open an issue when something broke
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Weekly check found something: $(date +%Y-%m-%d)" \
+            --body-file weekly-report.md \
+            --label "weekly-check" || \
+          gh issue create \
+            --title "Weekly check found something: $(date +%Y-%m-%d)" \
+            --body-file weekly-report.md

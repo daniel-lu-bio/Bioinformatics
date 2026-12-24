@@ -82,3 +82,20 @@ Built with help from Claude.
 ## Where the data comes from
 
 [DATABASES.md](DATABASES.md) maps the public resources for gene, disease, drug and outcome questions, and marks the ones this project already connects to.
+
+## From an age gene to what has already been tried
+
+`evidence.py` walks the genes that change with age in more than one tissue through
+three questions: does human genetics tie this gene to a disease, is there anything
+that acts on it, and has that been tried in people.
+
+```bash
+python3 evidence.py --genes 25
+```
+
+On the top 25 shared age genes, 21 came back "someone got there first", which is the
+cheapest possible way to learn that a gene is not a new idea. Three came back
+reachable but not tried for their top disease. None of this is causal evidence: it is
+a reading list, ordered.
+
+Results in `results/evidence.csv`.
