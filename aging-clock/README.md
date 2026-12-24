@@ -33,7 +33,7 @@ Each gene gets a least-squares fit against age, holding sex, ischemic time, RNA 
 
 - Significant at a 5% false discovery rate: 7,543 genes in artery, 6,128 in muscle, 23 in liver.
 - 1,787 genes are significant in at least two tissues and move in the same direction. Only four do so in all three, which is set by liver's low power.
-- **Falling with age:** mitochondrial respiration, strongly. Of 400 genes, 47 are in mitochondrion organization (p = 4e-23) and 41 in aerobic respiration (p = 1e-21). This matches published cross-tissue work on GTEx ([Jia et al., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9530233/)).
+- **Falling with age:** mitochondrial respiration, strongly. Of 400 genes, 47 are in mitochondrion organization (p = 4e-23) and 41 in aerobic respiration (p = 1e-21). This matches published cross-tissue work on GTEx ([Yamamoto et al., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9530233/)).
 - **Rising with age:** inflammation and tissue remodeling. The largest single change is SAA1, a serum amyloid gene, at about 30% more per decade.
 
 Numbers above come from `results/`, written by `run.py`. The enrichment comes from [g:Profiler](https://biit.cs.ut.ee/gprofiler).
