@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import clock, signature  # noqa: E402
+import clock, databases, signature  # noqa: E402
 
 
 def fake(n_samples=200, n_genes=300, n_age_genes=10, seed=1):
@@ -111,3 +111,57 @@ class Databases(unittest.TestCase):
     def test_pathways_name_senescence(self):
         names = " ".join(self.db.pathways(["CDKN2A", "TP53", "CDKN1A", "LMNB1", "GLB1"])["name"]).lower()
         self.assertIn("senescence", names)
+
+
+class ConnectorShapes(unittest.TestCase):
+    """The parsing helpers, which are where a database's answer actually gets misread."""
+
+    def test_labels_handles_every_shape_gwas_returns(self):
+        self.assertEqual(databases._labels(None), "")
+        self.assertEqual(databases._labels("Alzheimer disease"), "Alzheimer disease")
+        self.assertEqual(databases._labels([{"key": "rs7412", "label": "rs7412-T"}]), "rs7412-T")
+        self.assertEqual(databases._labels([{"key": "rs7412"}]), "rs7412")
+        self.assertEqual(databases._labels(["a", "b"]), "a, b")
+
+
+@unittest.skipUnless(os.environ.get("AGING_CLOCK_NETWORK"), "set AGING_CLOCK_NETWORK=1 to call live APIs")
+class LiveConnectors(unittest.TestCase):
+    """One call per database. Slow, and skipped unless asked for."""
+
+    def test_gwas_catalog(self):
+        self.assertFalse(databases.gwas_associations("APOE", size=3).empty)
+
+    def test_clinvar(self):
+        frame, total = databases.clinvar_variants("APOE", size=3)
+        self.assertGreater(total, 0)
+        self.assertFalse(frame.empty)
+
+    def test_monarch(self):
+        self.assertFalse(databases.monarch_associations("APOE", size=3).empty)
+
+    def test_phenotypes(self):
+        self.assertFalse(databases.phenotypes("APOE").empty)
+
+    def test_drugs_for_gene(self):
+        self.assertFalse(databases.drugs_for_gene("EGFR").empty)
+
+    def test_chembl_target_matches_the_right_protein(self):
+        record, mechanisms = databases.chembl_target("EGFR")
+        self.assertEqual(record["uniprot"], "P00533")
+        self.assertFalse(mechanisms.empty)
+
+    def test_supplements(self):
+        frame, _ = databases.supplements("nicotinamide riboside", size=3)
+        self.assertFalse(frame.empty)
+
+    def test_adverse_events(self):
+        self.assertFalse(databases.adverse_events("metformin", size=3).empty)
+
+    def test_aging_evidence(self):
+        self.assertEqual(databases.aging_evidence("APOE")["symbol"], "APOE")
+
+    def test_reactome(self):
+        self.assertFalse(databases.reactome_pathways("APOE", size=3).empty)
+
+    def test_physical_interactions(self):
+        self.assertFalse(databases.physical_interactions("APOE", size=2).empty)
