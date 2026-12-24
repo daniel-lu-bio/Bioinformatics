@@ -40,6 +40,17 @@ Each gene gets a least-squares fit against age, holding sex, ischemic time, RNA 
 
 Numbers above come from `results/`, written by `run.py`. The enrichment comes from [g:Profiler](https://biit.cs.ut.ee/gprofiler).
 
+## Figures
+
+![Genes that rise and fall most with age in all three tissues](results/figures/shared-genes.png)
+
+![Age-associated genes found in each tissue](results/figures/gene-counts.png)
+
+Both are drawn from the CSVs in `results/` by `python figures.py`, which computes
+nothing of its own. Liver is the honest outlier: 23 genes clear FDR 0.05 there
+against thousands in artery and muscle, which is what a smaller sample and a noisier
+tissue look like, not evidence that the liver ages less.
+
 ## What I checked
 
 - **A bug the tests caught.** The first version dropped the intercept from the design matrix, because it filtered out columns that never vary. The age term then had to carry the average expression level, and 95% of all genes came out "age-associated". A test on made-up data with ten planted age genes failed, which is how it was found. The fix is one line, and the comment in `src/signature.py` says why.
